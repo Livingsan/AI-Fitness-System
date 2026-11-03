@@ -1,275 +1,237 @@
-# 🏋️ AI Fitness Coach
+# AI Fitness Coach: Full-Stack Local AI Health Platform
 
-> A full-stack, AI-powered personal fitness application that runs **100% locally** on your machine — no cloud APIs, no subscriptions.
+A full-stack, intelligent fitness web application powered by locally hosted Large Language Models (LLMs) via Ollama. The platform provides hyper-personalized 7-day workout generation, adaptive diet planning, interactive AI fitness coaching with safety safeguards, and dynamic progress analytics with real-time metric visualization.
 
-![AI Fitness Coach](https://img.shields.io/badge/AI-Fitness%20Coach-22c55e?style=for-the-badge&logo=openai&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![MongoDB](https://img.shields.io/badge/MongoDB-8.x-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-000000?style=for-the-badge)
+## Preview
+
+![AI Fitness Coach Dashboard](screenshots/dashboard.png)
+
+> **Note:** This project is provided as-is for learning, development, and demonstration purposes. All AI features run 100% locally with zero cloud API costs and full data privacy.
 
 ---
 
-## 📸 Features at a Glance
+## Features
 
-| Feature | Description |
+### 🏋️ User & Training Experience
+
+- **Interactive Glassmorphic Interface:** Premium dark-themed design built with Tailwind CSS, custom blur filters, and fluid Framer Motion animations.
+- **Dynamic Onboarding & Health Profiles:** Automatic BMI classification, metabolic metric tracking, goal setting (fat loss, muscle gain, maintenance, endurance), and activity profiling.
+- **AI 7-Day Workout Generator:** Produces structured weekly training splits customized to user experience level, equipment constraints, target muscle groups, and recovery cycles.
+- **Tailored Nutrition & Diet Planner:** Generates macro-balanced meal schedules (breakfast, lunch, dinner, snacks) aligned with caloric targets and personal dietary requirements.
+- **Interactive AI Fitness Coach:** Real-time conversational AI trained on health contexts, equipped with history retention and memory across sessions.
+- **Intelligent Safety & Injury Filter:** Real-time rule-based keyword interceptor that detects physical pain or injury symptoms and reroutes advice toward rest and clinical consultation.
+- **Progress Analytics & Charts:** Interactive weight tracking graphs powered by Recharts, calculating total weight variance, trends, and milestone pacing.
+- **Automated Health Pattern Detection:** AI-driven historical trend analysis that evaluates weekly consistency, identifies progress plateaus, and recommends adjustments.
+
+### ⚙️ System & Backend Architecture
+
+- **Context-Injected Prompt Engine:** Custom Python prompt orchestration pipeline that pulls real-time user metrics from MongoDB and injects them directly into LLM prompts.
+- **Zero-Cloud Local Inference:** Complete offline AI capabilities utilizing local models (Mistral 7B, Llama 3, or Llama 3.2 1B) through Ollama.
+- **RESTful API Service:** Modular Flask application with decoupled blueprints separating user profiles, AI routines, analytics, and health-check endpoints.
+- **Persistent Document Storage:** MongoDB integration via PyMongo for profiles, chat histories, generated plans, and timestamped progress logs.
+- **Environment Isolation & Security:** Sensitive configs and local database URIs isolated into environment variables, strictly excluded from version control.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
 |---|---|
-| 👤 **User Profiles** | Personalized profile with BMI, goals, experience level |
-| 🏋️ **Workout Planner** | AI-generated 7-day weekly workout plans |
-| 🥗 **Diet Planner** | Personalized daily meal plans with macros |
-| 💬 **AI Chat Coach** | Real-time fitness Q&A with safety filtering |
-| 📈 **Progress Tracker** | Weight logging with visual charts & AI analysis |
-| 🧠 **Smart Recommendations** | Pattern detection & personalized insights |
-| 🛡️ **Safety Filter** | Auto-detects injury keywords & gives safe responses |
+| **Frontend** | React 18, Vite, Tailwind CSS, Framer Motion |
+| **Data Visualization & Alerts** | Recharts, Lucide React Icons, React Hot Toast |
+| **Backend API** | Python 3.10+, Flask, Flask-CORS |
+| **Database** | MongoDB 8.x (PyMongo Driver) |
+| **AI Runtime & Models** | Ollama, Mistral 7B / Llama 3 / Llama 3.2 1B |
+| **Architecture Pattern** | Decoupled MVC / RESTful API with Dynamic Context Injection |
 
 ---
 
-## 🛠️ Tech Stack
+## Getting Started
 
-### Backend
-- **Python Flask** — REST API server
-- **Ollama** — Local LLM runner (runs AI models on your PC)
-- **MongoDB + PyMongo** — Persistent data storage
-- **Flask-CORS** — Cross-origin resource sharing
-- **Python-dotenv** — Environment configuration
+### Prerequisites
 
-### Frontend
-- **React 18 + Vite** — Fast modern UI framework
-- **Tailwind CSS** — Premium dark-mode styling
-- **Framer Motion** — Smooth animations & transitions
-- **Recharts** — Weight progress data visualization
-- **React Hot Toast** — Beautiful notifications
-- **Axios** — HTTP client for API communication
-- **React Router DOM** — Client-side routing
-
-### AI Engine
-- **Ollama** — Runs LLMs locally (no internet required)
-- **Supported Models**: `mistral`, `llama3`, `llama3.2:1b`
+- [Python 3.10+](https://www.python.org/downloads/)
+- [Node.js 18+](https://nodejs.org/) & npm
+- [MongoDB Community Server](https://www.mongodb.com/try/download/community)
+- [Ollama](https://ollama.com/)
 
 ---
 
-## 📦 Prerequisites
+### Installation
 
-Make sure these are installed on your machine:
+1. **Clone the Repository:**
 
-1. **Python 3.10+** — [Download](https://www.python.org/downloads/)
-2. **Node.js 18+** — [Download](https://nodejs.org/)
-3. **MongoDB** — [Download](https://www.mongodb.com/try/download/community)
-4. **Ollama** — [Download](https://ollama.com/)
+   ```bash
+   git clone <your-repo-url> "AI fitness"
+   cd "AI fitness"
+   ```
 
----
+2. **Set Up Python Virtual Environment:**
 
-## ⚡ Quick Start
+   ```bash
+   python -m venv venv
 
-### Step 1 — Clone the Repository
-```bash
-git clone https://github.com/YOUR_USERNAME/ai-fitness-coach.git
-cd ai-fitness-coach
-```
+   # Windows
+   .\venv\Scripts\activate
 
-### Step 2 — Set Up Python Virtual Environment
-```bash
-python -m venv venv
+   # macOS / Linux
+   source venv/bin/activate
+   ```
 
-# Windows
-.\venv\Scripts\activate
+3. **Install Backend Dependencies:**
 
-# Mac/Linux
-source venv/bin/activate
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### Step 3 — Install Python Dependencies
-```bash
-pip install -r requirements.txt
-```
+4. **Install Frontend Dependencies:**
 
-### Step 4 — Install Frontend Dependencies
-```bash
-cd frontend
-npm install
-cd ..
-```
+   ```bash
+   cd frontend
+   npm install
+   cd ..
+   ```
 
-### Step 5 — Configure Environment Variables
-```bash
-# Copy the example env file
-cp .env.example .env
-```
+5. **Environment Configuration:**
+   - Copy `.env.example` to create your local `.env` file:
 
-Edit `.env` with your settings:
-```env
-MONGO_URI=mongodb://localhost:27017/
-MONGO_DB=ai_fitness
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=mistral
-FLASK_PORT=5000
-FLASK_DEBUG=True
-```
+     ```bash
+     cp .env.example .env
+     ```
 
-### Step 6 — Pull an AI Model via Ollama
-```bash
-# Recommended (best quality)
-ollama pull mistral
+   - Configure runtime parameters in `.env`:
 
-# Lightweight option (faster on low-end hardware)
-ollama pull llama3.2:1b
-```
+     ```env
+     MONGO_URI=mongodb://localhost:27017/
+     MONGO_DB=ai_fitness
+     OLLAMA_BASE_URL=http://localhost:11434
+     OLLAMA_MODEL=mistral
+     FLASK_PORT=5000
+     FLASK_DEBUG=True
+     ```
+
+   - *Note: Keep your real `.env` file private; never publish credentials or connection strings.*
+
+6. **Pull the Desired Ollama Model:**
+
+   ```bash
+   # Recommended for optimal fitness guidance:
+   ollama pull mistral
+
+   # Lightweight alternative for lower-spec hardware:
+   ollama pull llama3.2:1b
+   ```
 
 ---
 
-## 🚀 Running the Application
+## Running the Application
 
-Open **3 separate terminals** and run each command:
+Open separate terminal windows to launch each component:
 
-### Terminal 1 — Start MongoDB
-```bash
-mongod --dbpath "C:\data\db"
-# Mac/Linux: mongod --dbpath ~/data/db
-```
-> ✅ Wait for: `Waiting for connections on port 27017`
+1. **Terminal 1 — Database (MongoDB):**
+   ```powershell
+   mongod --dbpath "C:\data\db"
+   ```
 
-### Terminal 2 — Start Flask Backend
-```bash
-.\venv\Scripts\python.exe app.py
-# Mac/Linux: python app.py
-```
-> ✅ Wait for: `Running on http://127.0.0.1:5000`
+2. **Terminal 2 — AI Runtime (Ollama):**
+   ```powershell
+   ollama serve
+   ```
 
-### Terminal 3 — Start React Frontend
-```bash
-cd frontend
-npm run dev
-```
-> ✅ Wait for: `Local: http://localhost:5173/`
+3. **Terminal 3 — Flask Backend Server:**
+   ```powershell
+   .\start_backend.bat
+   # Or alternatively:
+   .\venv\Scripts\python.exe app.py
+   ```
 
-### Terminal 4 — Ensure Ollama is Running
-```bash
-ollama serve
-```
-> ✅ Ollama usually auto-starts. Only run this if AI features fail.
+4. **Terminal 4 — React Frontend Application:**
+   ```powershell
+   .\start_frontend.bat
+   # Or alternatively:
+   cd frontend && npm run dev
+   ```
 
-### Open in Browser
-```
-http://localhost:5173
-```
+Access the web interface at: **http://localhost:5173**
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-```
-AI Fitness/
-├── app.py                    # Flask application entry point
-├── .env                      # Environment configuration
-├── .env.example              # Example environment file
+```text
+AI fitness/
+├── .env.example              # Public environment configuration template
+├── .env                      # Local configuration (git-ignored)
+├── .gitignore                # Git exclusion rules
 ├── requirements.txt          # Python dependencies
-├── test_api.py               # API test script
+├── app.py                    # Flask application entry point
+├── start_backend.bat         # Windows automated backend launcher
+├── start_frontend.bat        # Windows automated frontend launcher
+├── README.md                 # Project documentation
 │
 ├── backend/
-│   ├── __init__.py
-│   ├── ai_engine.py          # AI prompt builders + Ollama interface
-│   ├── database.py           # MongoDB connection & collections
+│   ├── __init__.py           # Package initializer
+│   ├── database.py           # MongoDB connection handler & collections
+│   ├── ai_engine.py          # Prompt engineering & Ollama REST integration
 │   └── routes/
-│       ├── __init__.py
-│       ├── user_routes.py    # User profile endpoints
-│       └── ai_routes.py      # All AI feature endpoints
+│       ├── __init__.py       # Blueprint registrations
+│       ├── user_routes.py    # User profile CRUD operations
+│       └── ai_routes.py      # AI generation, chat, and analytics routes
 │
 └── frontend/
-    ├── index.html
-    ├── package.json
-    ├── tailwind.config.js
-    ├── vite.config.js
+    ├── index.html            # Vite HTML document template
+    ├── package.json          # Node package dependencies & scripts
+    ├── vite.config.js        # Vite build & server configuration
+    ├── tailwind.config.js    # Tailwind CSS styling configuration
     └── src/
-        ├── main.jsx
-        ├── App.jsx
-        ├── index.css
+        ├── App.jsx           # Main route orchestration
+        ├── main.jsx          # React DOM entry point
+        ├── index.css         # Custom styling & glassmorphic classes
         ├── components/
-        │   ├── Layout.jsx
-        │   └── Sidebar.jsx
+        │   ├── Layout.jsx    # Application shell wrapper
+        │   └── Sidebar.jsx   # Collapsible navigation sidebar
         ├── context/
-        │   └── UserContext.jsx   # Global state management
-        ├── pages/
-        │   ├── SetupPage.jsx     # Profile creation wizard
-        │   ├── Dashboard.jsx     # Main dashboard
-        │   ├── WorkoutPage.jsx   # Workout plan generator
-        │   ├── DietPage.jsx      # Diet plan generator
-        │   ├── ChatPage.jsx      # AI fitness chat
-        │   ├── ProgressPage.jsx  # Progress tracker
-        │   └── ProfilePage.jsx   # Profile management
-        └── services/
-            └── api.js            # All API call functions
+        │   └── UserContext.jsx # Global user state & session store
+        ├── services/
+        │   └── api.js        # Axios HTTP client & API route mappings
+        └── pages/
+            ├── Dashboard.jsx   # Metrics, stats, and quick actions
+            ├── WorkoutPage.jsx # AI 7-day workout generator & logs
+            ├── DietPage.jsx    # AI nutrition & meal plan generator
+            ├── ChatPage.jsx    # Conversational fitness coach interface
+            ├── ProgressPage.jsx# Weight trend charts & AI trend analysis
+            ├── ProfilePage.jsx # Account settings & metric modification
+            └── SetupPage.jsx   # First-time onboarding wizard
 ```
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints Overview
 
-### User
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/user/profile` | Create new user profile |
-| GET | `/api/user/profile/:id` | Get user profile |
-| PUT | `/api/user/profile/:id` | Update user profile |
-
-### AI Features
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/ai/workout/:id` | Generate workout plan |
-| GET | `/api/ai/workout/history/:id` | Get workout history |
-| POST | `/api/ai/diet/:id` | Generate diet plan |
-| GET | `/api/ai/diet/history/:id` | Get diet history |
-| POST | `/api/ai/chat/:id` | Send chat message |
-| GET | `/api/ai/chat/history/:id` | Get chat history |
-| POST | `/api/ai/progress/:id` | Log progress entry |
-| POST | `/api/ai/progress/analyze/:id` | AI progress analysis |
-| GET | `/api/ai/progress/history/:id` | Get progress history |
-| GET | `/api/ai/recommendations/:id` | Get smart recommendations |
-| GET | `/api/ai/stats/:id` | Get dashboard stats |
-| GET | `/api/health` | Health check |
+| `POST` | `/api/user/profile` | Create new athlete profile |
+| `GET` | `/api/user/profile/:id` | Fetch profile details & health metrics |
+| `PUT` | `/api/user/profile/:id` | Update profile attributes & goals |
+| `POST` | `/api/ai/workout/:id` | Generate personalized 7-day workout plan |
+| `GET` | `/api/ai/workout/history/:id` | Retrieve previously generated workouts |
+| `POST` | `/api/ai/diet/:id` | Generate customized daily meal plans |
+| `GET` | `/api/ai/diet/history/:id` | Retrieve diet plan history |
+| `POST` | `/api/ai/chat/:id` | Send message to AI coach with safety check |
+| `GET` | `/api/ai/chat/history/:id` | Retrieve chat message history |
+| `POST` | `/api/ai/progress/:id` | Record periodic weight and workout logs |
+| `POST` | `/api/ai/progress/analyze/:id` | Run AI analytical assessment on progress logs |
+| `GET` | `/api/ai/stats/:id` | Compute summary metrics for dashboard |
+| `GET` | `/api/health` | Service health status check |
 
 ---
 
-## 🔒 Safety Features
+## License & Disclaimer
 
-The AI Chat feature includes a **built-in Safety Filter** that:
-- Detects keywords like: `pain`, `injury`, `hurt`, `surgery`, `dizzy`, `chest pain`, etc.
-- Automatically routes to a safety-focused prompt
-- Advises rest, light activity, and consulting medical professionals
-- Prevents dangerous or extreme fitness advice
+This project is provided as-is for **learning, development, and demonstration purposes**. AI-generated fitness advice and meal plans should not replace consultation with certified healthcare professionals or licensed dietitians.
 
 ---
 
-## 🎨 Design Highlights
+## Author
 
-- **Dark Mode** glassmorphism UI with neon green (`#22c55e`) accents
-- **Responsive** layout for all screen sizes
-- **Micro-animations** powered by Framer Motion
-- **Area Charts** for weight progress visualization
-- **Google Fonts** — Outfit (display) + Inter (body)
-- **Premium card components** with frosted glass effects
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/AmazingFeature`
-3. Commit your changes: `git commit -m 'Add some AmazingFeature'`
-4. Push to the branch: `git push origin feature/AmazingFeature`
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💻 Author
-
-Built with ❤️ using Flask, React, MongoDB & Ollama.
-
----
-
-> ⭐ If you find this project useful, please give it a star on GitHub!
+**LIVINGSAN**
