@@ -33,33 +33,26 @@ def query_ollama(prompt: str, stream: bool = False) -> str:
 
 
 def build_workout_prompt(profile: dict) -> str:
-    return f"""You are an AI Fitness Trainer.
+    goal = profile.get("goal", "general fitness")
+    experience = profile.get("experience", "intermediate")
+    activity = profile.get("activity_level", "moderate")
 
-Generate a personalized weekly workout plan.
+    return f"""Provide a structured 5-day fitness and exercise routine for someone with goal: {goal}, fitness level: {experience}, and activity level: {activity}. Include warm-up, cool-down, sets, reps, and scheduled rest days.
 
-USER DATA:
-{json.dumps(profile, indent=2)}
-
-RULES:
-- Plan must match user's goal ({profile.get('goal', 'general fitness')})
-- Consider experience level ({profile.get('experience', 'beginner')})
-- Include 5–6 workout days max
-- Include rest days
-- Avoid unsafe or extreme exercises
-
-OUTPUT FORMAT (STRICT):
-
-Workout Plan:
+Format:
 Day 1:
-- Exercise 1 – sets x reps
-- Exercise 2 – sets x reps
-
-Day 2: ...
-(Rest day if needed)
+- Exercise (sets x reps)
+Day 2:
+- Exercise (sets x reps)
+Day 3: Rest & Recovery
+Day 4:
+- Exercise (sets x reps)
+Day 5:
+- Exercise (sets x reps)
 
 Guidelines:
 - Warm-up recommendation
-- Cool-down/stretching tips
+- Cool-down stretching
 """
 
 

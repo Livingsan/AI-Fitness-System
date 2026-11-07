@@ -81,7 +81,7 @@ export default function WorkoutPage() {
           <div className="text-center py-4">
             <button className="btn-primary px-10 py-4 text-base" onClick={handleGenerate} disabled={loading}>
               {loading
-                ? <><span className="spinner" /> Generating your plan (may take 30-60s)...</>
+                ? <><span className="spinner" /> Generating your workout plan...</>
                 : <><FiZap size={18} /> Generate Weekly Workout Plan</>}
             </button>
             {loading && (
