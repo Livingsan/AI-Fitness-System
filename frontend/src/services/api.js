@@ -9,7 +9,6 @@ const API = axios.create({
 export const createProfile  = (data)    => API.post('/user/profile', data);
 export const getProfile     = (id)      => API.get(`/user/profile/${id}`);
 export const updateProfile  = (id, data)=> API.put(`/user/profile/${id}`, data);
-export const listProfiles   = ()        => API.get('/user/profiles');
 
 // ── AI Features ───────────────────────────────────────────────────────────────
 export const generateWorkout        = (id)        => API.post(`/ai/workout/${id}`);

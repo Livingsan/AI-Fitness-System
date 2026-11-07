@@ -35,6 +35,6 @@ def create_app():
 if __name__ == "__main__":
     app = create_app()
     port = int(os.getenv("FLASK_PORT", 5000))
-    debug = os.getenv("FLASK_DEBUG", "True") == "True"
+    debug = os.getenv("FLASK_DEBUG", "False") == "True"
     print(f"[START] AI Fitness Coach API running on http://localhost:{port}")
     app.run(host="0.0.0.0", port=port, debug=debug)

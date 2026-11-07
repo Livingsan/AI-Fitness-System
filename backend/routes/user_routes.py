@@ -34,8 +34,8 @@ def get_profile(user_id):
         if not user:
             return jsonify({"error": "User not found"}), 404
         return jsonify(serialize(user)), 200
-    except Exception as e:
-        return jsonify({"error": str(e)}), 400
+    except Exception:
+        return jsonify({"error": "Invalid user ID or database error"}), 400
 
 
 @user_bp.route("/profile/<user_id>", methods=["PUT"])
@@ -46,11 +46,5 @@ def update_profile(user_id):
         users_col.update_one({"_id": ObjectId(user_id)}, {"$set": data})
         user = users_col.find_one({"_id": ObjectId(user_id)})
         return jsonify({"message": "Profile updated", "user": serialize(user)}), 200
-    except Exception as e:
-        return jsonify({"error": str(e)}), 400
-
-
-@user_bp.route("/profiles", methods=["GET"])
-def list_profiles():
-    users = list(users_col.find())
-    return jsonify([serialize(u) for u in users]), 200
+    except Exception:
+        return jsonify({"error": "Failed to update profile"}), 400

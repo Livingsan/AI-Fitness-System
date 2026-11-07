@@ -258,6 +258,12 @@ AI fitness/
 
 ---
 
+## Security & Privacy Notice
+
+This application is engineered for **local personal development, demonstration, and research**. All LLM inferences run completely offline on your host machine via Ollama, guaranteeing zero external telemetry or cloud leakage of sensitive health data. Because the application uses lightweight profile session tokens rather than multi-tenant enterprise authentication, it is strictly intended for local sandboxed execution and should not be exposed to the public internet without an upstream reverse proxy and authentication gateway.
+
+---
+
 ## License & Disclaimer
 
 This project is provided as-is for **learning, development, and demonstration purposes**. AI-generated fitness advice and meal plans should not replace consultation with certified healthcare professionals or licensed dietitians.
