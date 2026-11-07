@@ -6,17 +6,7 @@ A full-stack, intelligent fitness web application powered by locally hosted Larg
 
 ![AI Fitness Coach Dashboard](screenshots/dashboard.jpg)
 
-### Workout Planner
 
-![Workout Planner](screenshots/Workout%20Planner.jpg)
-
-### Diet Planner
-
-![Diet Planner](screenshots/Diet%20Planner.jpg)
-
-### AI Chat Coach
-
-![AI Fitness Chat](screenshots/AI%20Fitness%20Chat.jpg)
 
 > **Note:** This project is provided as-is for learning, development, and demonstration purposes. All AI features run 100% locally with zero cloud API costs and full data privacy.
 
