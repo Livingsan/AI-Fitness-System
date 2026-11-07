@@ -4,7 +4,19 @@ A full-stack, intelligent fitness web application powered by locally hosted Larg
 
 ## Preview
 
-![AI Fitness Coach Dashboard](screenshots/dashboard.png)
+![AI Fitness Coach Dashboard](screenshots/dashboard.jpg)
+
+### Workout Planner
+
+![Workout Planner](screenshots/Workout%20Planner.jpg)
+
+### Diet Planner
+
+![Diet Planner](screenshots/Diet%20Planner.jpg)
+
+### AI Chat Coach
+
+![AI Fitness Chat](screenshots/AI%20Fitness%20Chat.jpg)
 
 > **Note:** This project is provided as-is for learning, development, and demonstration purposes. All AI features run 100% locally with zero cloud API costs and full data privacy.
 
@@ -30,6 +42,26 @@ A full-stack, intelligent fitness web application powered by locally hosted Larg
 - **RESTful API Service:** Modular Flask application with decoupled blueprints separating user profiles, AI routines, analytics, and health-check endpoints.
 - **Persistent Document Storage:** MongoDB integration via PyMongo for profiles, chat histories, generated plans, and timestamped progress logs.
 - **Environment Isolation & Security:** Sensitive configs and local database URIs isolated into environment variables, strictly excluded from version control.
+
+---
+
+## Screenshots
+
+### Main Dashboard
+
+![AI Fitness Dashboard](screenshots/dashboard.jpg)
+
+### Workout Planner
+
+![Workout Planner](screenshots/Workout%20Planner.jpg)
+
+### AI Fitness Chat
+
+![AI Fitness Chat](screenshots/AI%20Fitness%20Chat.jpg)
+
+### Diet Planner
+
+![Diet Planner](screenshots/Diet%20Planner.jpg)
 
 ---
 

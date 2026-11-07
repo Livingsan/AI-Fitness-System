@@ -85,6 +85,9 @@ logs/
 test_api.py
 query
 
+# ─── Tailwind Generated CSS ──────────────────────────────────
+frontend/src/output.css
+
 # ─── Database ────────────────────────────────────────────────
 *.db
 *.sqlite
